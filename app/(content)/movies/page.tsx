@@ -1,33 +1,45 @@
+import { getPopularMovies } from "@/lib/data";
+import Image from "next/image";
 import Link from "next/link";
 
-export default function Movies() {
-  return (
-    <div className="bg-slate-600 min-h-screen">
-      <div>
-        <div>Movies</div>
+export default async function Movies() {
+  const data = await getPopularMovies({ page: 1 });
+  console.log(5, "data", data);
 
-        <details>
-          <summary>Categories</summary>
-          <nav>
-            <ul>
-              <li>
-                <Link href="/movies/popular">Popular</Link>
-              </li>
-              <li>
-                <Link href="/movies/top-rated">Top Rated</Link>
-              </li>
-              <li>
-                <Link href="/movies/now-playing">Now playing</Link>
-              </li>
-              <li>
-                <Link href="/movies/upcoming">Upcoming</Link>
-              </li>
-              <li>
-                <Link href="/movies/search">Search</Link>
-              </li>
-            </ul>
-          </nav>
-        </details>
+  return (
+    <div className="flex flex-col gap-4">
+      <Link
+        href={`/movies/${data.results[0].id}`}
+        className="h-[400px] relative"
+      >
+        <Image
+          src={`https://image.tmdb.org/t/p/original${data.results[0].backdrop_path}`}
+          alt="Poster"
+          fill
+          className="object-cover rounded-xl"
+        />
+      </Link>
+
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
+        {data?.results?.map((movie, index) => {
+          if (index !== 0) {
+            return (
+              <Link
+                key={index}
+                title={movie.title}
+                className="h-[250px] relative"
+                href={`/movies/${movie.id}`}
+              >
+                <Image
+                  src={`https://image.tmdb.org/t/p/original${movie.poster_path}`}
+                  alt="BackDrop"
+                  fill
+                  className="object-cover rounded-xl"
+                />
+              </Link>
+            );
+          }
+        })}
       </div>
     </div>
   );

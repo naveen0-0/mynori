@@ -3,18 +3,27 @@ import React from "react";
 
 const NavLinks = () => {
   return (
-    <div>
-      <Link href="/">Mynori</Link>
+    <div className="bg-slate-800 p-4 flex flex-col gap-4">
+      <Link href="/" className="text-3xl font-semibold text-slate-200">
+        Mynori
+      </Link>
+
       <nav>
-        <ul>
+        <ul className="flex flex-col gap-4">
           <li>
-            <Link href="/movies">Movies</Link>
+            <Link href="/movies" className="text-slate-200">
+              Movies
+            </Link>
           </li>
           <li>
-            <Link href="/tv">Tv Shows</Link>
+            <Link href="/tv/popular" className="text-slate-200">
+              Tv Shows
+            </Link>
           </li>
           <li>
-            <Link href="/people">People</Link>
+            <Link href="/people" className="text-slate-200">
+              People
+            </Link>
           </li>
         </ul>
       </nav>
