@@ -1,8 +1,8 @@
 import { getMovieDetails } from "@/app/lib/data";
 import Image from "next/image";
-import backImg from "@/public/back.png";
-import dayjs from "dayjs";
+import dayjs from "@/app/lib/date";
 import companyimg from "@/public/office-building.png";
+import BackLink from "@/app/ui/components/BackLink";
 
 export default async function FullMovie({
   params,
@@ -16,10 +16,13 @@ export default async function FullMovie({
     return <div>Movie Details Unavailable.</div>;
   }
 
+  const movieDuration = dayjs.duration(movie.runtime, "minutes");
+  const formattedDuration = `${movieDuration.hours()}h ${movieDuration.minutes()}mins`;
+
   return (
     <div>
-      <div>
-        <Image src={backImg} alt="Back" width={25} height={25} />
+      <div className="relative">
+        <BackLink />
 
         {movie.backdrop_path ? (
           <div className="relative w-full h-[600px]">
@@ -27,7 +30,7 @@ export default async function FullMovie({
               src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
               alt="Poster"
               fill
-              className="object-cover"
+              className="object-cover rounded-xl"
             />
           </div>
         ) : (
@@ -49,7 +52,7 @@ export default async function FullMovie({
         {movie.genres.map((genre, index) => (
           <div
             key={index}
-            className="text-center py-2 px-3.5 rounded-full text-[0.875rem] bg-slate-900 text-slate-300"
+            className="text-center py-2 px-3.5 rounded-full text-[0.875rem] bg-slate-700 text-slate-300"
           >
             {genre.name}
           </div>
@@ -59,58 +62,68 @@ export default async function FullMovie({
       <div>{movie.overview}</div>
 
       {/* Budgets */}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5 my-5">
-        <div className="bg-slate-900 p-4 rounded-lg">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-5 my-5">
+        <div className="bg-slate-700 p-4 rounded-lg">
           <div className="text-slate-200">BUDGET</div>
           <div className="text-2xl text-orange-500">
             ${movie.budget.toLocaleString("en-US")}
           </div>
         </div>
 
-        <div className="bg-slate-900 p-4 rounded-lg">
+        <div className="bg-slate-700 p-4 rounded-lg">
           <div className="text-slate-200">REVENUE</div>
-          <div className="text-2xl text-orange-500">
+          <div className="text-2xl text-orange-500 break-all">
             ${movie.revenue.toLocaleString("en-US")}
           </div>
         </div>
 
-        <div className="bg-slate-900 p-4 rounded-lg">
+        <div className="bg-slate-700 p-4 rounded-lg">
           <div className="text-slate-200">RELEASE DATE</div>
           <div className="text-2xl text-orange-500">
             {dayjs(movie.release_date).format("MMMM D YYYY")}
           </div>
         </div>
 
-        <div className="bg-slate-900 p-4 rounded-lg">
+        <div className="bg-slate-700 p-4 rounded-lg">
           <div className="text-slate-200">RUNTIME</div>
-          <div className="text-2xl text-orange-500">{movie.runtime} min</div>
+          <div className="text-2xl text-orange-500">{formattedDuration}</div>
         </div>
       </div>
 
       {/* Production companies */}
-      <div>Production Companies</div>
+      <div className="text-2xl mb-4 font-medium text-slate-900">
+        Production Companies
+      </div>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-5">
         {movie.production_companies.map((company, index) => (
-          <div key={index} className="bg-slate-900 rounded-lg ">
-            <div>
+          <div
+            key={index}
+            title={company.name}
+            className="bg-slate-700 rounded-lg p-4 flex flex-col gap-2 items-center justify-center"
+          >
+            <div className="flex-1 flex justify-center items-center">
               {company.logo_path ? (
                 <Image
                   src={`https://image.tmdb.org/t/p/original${company.logo_path}`}
                   alt="Company logo"
-                  width={200}
-                  height={200}
+                  width={100}
+                  height={100}
+                  className="invert dark:invert-0"
                 />
               ) : (
                 <Image
                   src={companyimg}
                   alt="Placeholder Image"
-                  width={200}
-                  height={200}
+                  width={80}
+                  height={100}
                 />
               )}
             </div>
-            <div>{company.name}</div>
+
+            <div className="text-lg text-center line-clamp-1 text-slate-300 font-medium text-[20px]">
+              {company.name}
+            </div>
           </div>
         ))}
       </div>
