@@ -80,7 +80,7 @@ export default async function FullMovie({
         <div className="bg-slate-700 p-4 rounded-lg">
           <div className="text-slate-200">RELEASE DATE</div>
           <div className="text-2xl text-orange-500">
-            {dayjs(movie.release_date).format("MMMM D YYYY")}
+            {dayjs(movie.release_date).format("MMM Do YYYY")}
           </div>
         </div>
 
