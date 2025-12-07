@@ -28,7 +28,7 @@ export default function MoviesLayout({
             <Link href="/movies/upcoming">Upcoming</Link>
           </li>
           <li>
-            <Link href="/movies/search">Search</Link>
+            <Link href="/movies/search?term=spiderman">Search</Link>
           </li>
         </ul>
       </nav>

@@ -3,7 +3,7 @@ import React from "react";
 
 const NavLinks = () => {
   return (
-    <div className="bg-slate-800 p-4 flex flex-col gap-4 max-h-screen min-w-max overflow-auto">
+    <div className="hidden bg-slate-800 p-4 md:flex flex-col gap-4 max-h-screen min-w-max overflow-auto">
       <Link href="/" className="text-3xl font-semibold text-slate-200">
         Mynori
       </Link>

@@ -1,24 +1,20 @@
 import { searchForMovie } from "@/app/lib/data";
 import Image from "next/image";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import MoviesSearch from "@/app/ui/components/MoviesSearch";
 
-export default async function MovieSearch() {
-  const data = await searchForMovie({ term: "spiderman" });
-
-  console.log(7, "data", data);
+export default async function MovieSearch({
+  searchParams,
+}: {
+  searchParams: Promise<{ term?: string }>;
+}) {
+  const { term } = await searchParams;
+  const queryTerm = term || "spiderman";
+  const data = await searchForMovie(queryTerm);
 
   return (
     <div>
-      <div className="relative">
-        <Search className="text-slate-100 absolute left-4 top-1/2 transform-[translate(0%,-50%)]" />
-
-        <input
-          type="text"
-          placeholder="Search for a movie"
-          className="bg-slate-900 w-full pl-12 pr-6 py-4 rounded-full text-slate-200 outline-none placeholder:text-slate-100"
-        />
-      </div>
+      <MoviesSearch searchTerm={queryTerm} />
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4 mt-4">
         {data?.results.map((movie, index) => (
