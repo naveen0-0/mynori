@@ -1,10 +1,13 @@
-import { getPopularMovies } from "@/lib/data";
+import { getPopularMovies } from "@/app/lib/data";
 import Image from "next/image";
 import Link from "next/link";
 
 export default async function Movies() {
   const data = await getPopularMovies({ page: 1 });
-  console.log(5, "data", data);
+
+  if (!data) {
+    return <div>No Movies to Show</div>;
+  }
 
   return (
     <div className="flex flex-col gap-4">

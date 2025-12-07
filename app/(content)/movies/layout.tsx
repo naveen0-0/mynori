@@ -32,7 +32,6 @@ export default function MoviesLayout({
           </li>
         </ul>
       </nav>
-
       {children}
     </div>
   );

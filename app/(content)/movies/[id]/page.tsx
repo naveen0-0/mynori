@@ -1,4 +1,4 @@
-import { getMovieDetails } from "@/lib/data";
+import { getMovieDetails } from "@/app/lib/data";
 import Image from "next/image";
 import backImg from "@/public/back.png";
 import dayjs from "dayjs";
@@ -11,6 +11,10 @@ export default async function FullMovie({
 }) {
   const movieId = (await params).id;
   const movie = await getMovieDetails({ movieId });
+
+  if (!movie) {
+    return <div>Movie Details Unavailable.</div>;
+  }
 
   return (
     <div>
