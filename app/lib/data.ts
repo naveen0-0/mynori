@@ -1,6 +1,8 @@
 import axios from "axios";
-import { MoviesResp } from "./types/response.types";
+import { MoviesResp, TvShowsResp } from "./types/response.types";
 import { Movie } from "./types";
+
+// --------------------------- Movies ----------------------------------------
 
 export async function getPopularMovies({
   page,
@@ -87,5 +89,63 @@ export async function getMovieDetails({
     return response.data;
   } catch (error) {
     console.error("Error fetching movie details:", error);
+  }
+}
+// --------------------------- TV ----------------------------------------
+export async function getPopularTvShows({
+  page,
+}: {
+  page: number;
+}): Promise<TvShowsResp | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/tv/popular?api_key=${process.env.MOVIES_API_KEY}&page=${page}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching tv shows:", error);
+  }
+}
+
+export async function getTopRatedTvShows({
+  page,
+}: {
+  page: number;
+}): Promise<TvShowsResp | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/tv/top_rated?api_key=${process.env.MOVIES_API_KEY}&page=${page}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching tv shows:", error);
+  }
+}
+
+export async function getOnTheAirTvShows({
+  page,
+}: {
+  page: number;
+}): Promise<TvShowsResp | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/tv/on_the_air?api_key=${process.env.MOVIES_API_KEY}&page=${page}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching tv shows:", error);
+  }
+}
+
+export async function searchForTvShow(
+  term: string
+): Promise<TvShowsResp | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/search/tv?api_key=${process.env.MOVIES_API_KEY}&query=${term}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching movies:", error);
   }
 }

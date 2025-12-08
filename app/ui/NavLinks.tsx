@@ -16,7 +16,7 @@ const NavLinks = () => {
             </Link>
           </li>
           <li>
-            <Link href="/tv/popular" className="text-slate-200">
+            <Link href="/tv" className="text-slate-200">
               Tv Shows
             </Link>
           </li>

@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface Props {
+  searchType: "movies" | "tv";
   searchTerm: string;
 }
 
-const MoviesSearch = ({ searchTerm }: Props) => {
+const MoviesSearch = ({ searchTerm, searchType }: Props) => {
   const router = useRouter();
   const [value, setValue] = useState<string>(searchTerm);
 
@@ -18,7 +19,7 @@ const MoviesSearch = ({ searchTerm }: Props) => {
       onSubmit={(e) => {
         e.preventDefault();
         if (value.trim()) {
-          router.push(`/movies/search?term=${value}`);
+          router.push(`/${searchType}/search?term=${value}`);
         }
       }}
     >
