@@ -1,6 +1,6 @@
 import axios from "axios";
-import { MoviesResp, TvShowsResp } from "./types/response.types";
-import { Movie } from "./types";
+import { MoviesResp, TvCredits, TvShowsResp } from "./types/response.types";
+import { Movie, TvShow } from "./types";
 
 // --------------------------- Movies ----------------------------------------
 
@@ -147,5 +147,35 @@ export async function searchForTvShow(
     return response.data;
   } catch (error) {
     console.error("Error fetching movies:", error);
+  }
+}
+
+export async function getTvDetails({
+  tvId,
+}: {
+  tvId: string;
+}): Promise<TvShow | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/tv/${tvId}?api_key=${process.env.MOVIES_API_KEY}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching movie details:", error);
+  }
+}
+
+export async function getTvCredits({
+  tvId,
+}: {
+  tvId: string;
+}): Promise<TvCredits | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/tv/${tvId}/credits?api_key=${process.env.MOVIES_API_KEY}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching movie details:", error);
   }
 }

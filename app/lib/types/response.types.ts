@@ -1,4 +1,9 @@
-import { MovieSummary, TvShowSummary } from "@/app/lib/types";
+import {
+  CastMember,
+  CrewMember,
+  MovieSummary,
+  TvShowSummary,
+} from "@/app/lib/types";
 
 export interface MoviesResp {
   page: number;
@@ -11,4 +16,10 @@ export interface TvShowsResp {
   total_pages: number;
   total_results: number;
   results: TvShowSummary[];
+}
+
+export interface TvCredits {
+  cast: CastMember[];
+  crew: CrewMember[];
+  id: number;
 }
