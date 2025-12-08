@@ -1,21 +1,47 @@
-export default function People() {
+import { getPeopleList } from "@/app/lib/data";
+import Image from "next/image";
+import Link from "next/link";
+import MoviesSearch from "@/app/ui/components/MoviesSearch";
+
+export default async function People({
+  searchParams,
+}: {
+  searchParams: Promise<{ term?: string }>;
+}) {
+  const { term } = await searchParams;
+  const searchTerm = term || "gosling";
+  const peopleList = await getPeopleList({ searchTerm });
+
+  if (!peopleList) {
+    return <>No One with that name.</>;
+  }
+
   return (
-    <div className="bg-slate-600 min-h-screen">
-      <div>People</div>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit nam
-        expedita repellat tempore voluptatibus minima nostrum, quisquam quae
-        nisi perferendis illum autem quia dolor saepe alias maxime dolores,
-        laudantium itaque provident. Facere temporibus incidunt soluta beatae,
-        laudantium ipsa illo harum perspiciatis accusamus magni necessitatibus
-        voluptatibus, voluptas dicta quas excepturi natus. Eveniet ducimus
-        tempora fugiat sed corporis minima repellat sequi voluptas deleniti
-        inventore. Distinctio esse ea nostrum quisquam dolorum reprehenderit
-        aperiam ad! Culpa, veritatis facilis ab quam maiores asperiores
-        necessitatibus fugiat laborum atque, nisi minima, soluta dolorum tempore
-        repellendus totam quibusdam veniam repellat? Nulla vel iste eaque culpa
-        facere tempore provident?
-      </p>
+    <div>
+      <MoviesSearch searchTerm={searchTerm} baseUrl="/people" />
+
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4 mt-4">
+        {peopleList?.results.map((person, index) => (
+          <Link
+            href={`/person/${person.id}`}
+            key={index}
+            className="relative w-full overflow-hidden"
+            style={{ aspectRatio: "9/16" }}
+          >
+            {person.profile_path ? (
+              <Image
+                src={`https://image.tmdb.org/t/p/original${person.profile_path}`}
+                alt={person.name}
+                className="rounded-lg object-cover hover:scale-120 transition-all"
+                fill
+                title={person.name}
+              />
+            ) : (
+              <div title={person.name}>Poster Unavailable</div>
+            )}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

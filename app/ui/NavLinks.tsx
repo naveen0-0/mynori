@@ -21,7 +21,7 @@ const NavLinks = () => {
             </Link>
           </li>
           <li>
-            <Link href="/people" className="text-slate-200">
+            <Link href="/people?term=gosling" className="text-slate-200">
               People
             </Link>
           </li>

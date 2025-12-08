@@ -1,5 +1,10 @@
 import axios from "axios";
-import { MoviesResp, TvCredits, TvShowsResp } from "./types/response.types";
+import {
+  MoviesResp,
+  PeopleResp,
+  TvCredits,
+  TvShowsResp,
+} from "./types/response.types";
 import { Movie, TvShow } from "./types";
 
 // --------------------------- Movies ----------------------------------------
@@ -173,6 +178,22 @@ export async function getTvCredits({
   try {
     const response = await axios.get(
       `${process.env.MOVIES_API_BASE_URL}/tv/${tvId}/credits?api_key=${process.env.MOVIES_API_KEY}`
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching movie details:", error);
+  }
+}
+
+// --------------------------- People ----------------------------------------
+export async function getPeopleList({
+  searchTerm,
+}: {
+  searchTerm: string;
+}): Promise<PeopleResp | undefined> {
+  try {
+    const response = await axios.get(
+      `${process.env.MOVIES_API_BASE_URL}/search/person?api_key=${process.env.MOVIES_API_KEY}&query=${searchTerm}`
     );
     return response.data;
   } catch (error) {

@@ -14,7 +14,7 @@ export default async function MovieSearch({
 
   return (
     <div>
-      <MoviesSearch searchTerm={queryTerm} searchType="movies" />
+      <MoviesSearch searchTerm={queryTerm} baseUrl="/movies/search" />
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4 mt-4">
         {data?.results.map((movie, index) => (
